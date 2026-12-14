@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova – der Browser, der dir gehört</title>
+<meta name="description" content="Nova ist ein kostenloser Browser für Windows mit Tor-Tabs, IP-Logger-Schutz, Werbeblocker, Passwort-Manager, Split View und über 20 Style-Packs.">
+<meta property="og:title" content="Nova Browser">
+<meta property="og:description" content="Kostenloser Windows-Browser mit Tor-Tabs, IP-Logger-Schutz, Werbeblocker und 20 Style-Packs.">
+<meta property="og:image" content="img/start.jpg">
+<meta name="theme-color" content="#0a0a12">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{
+  --bg:#08080d; --bg2:#0e0e16; --card:#13131d; --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
+  --ink:#f3f2f8; --mute:#a4a2b4; --dim:#6f6d80;
+  --pink:#ff4fd8; --violet:#9d4dff; --blue:#3a7dff; --cyan:#22e6ff; --green:#3ddc84;
+  --grad:linear-gradient(120deg,#ff4fd8,#9d4dff 50%,#3a7dff);
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mute{color:var(--mute)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Hintergrund */
+.glow{position:absolute;inset:0 0 auto;height:900px;pointer-events:none;z-index:-1;
+  background:radial-gradient(600px 380px at 20% 10%,rgba(157,77,255,.22),transparent 70%),radial-gradient(520px 340px at 85% 5%,rgba(58,125,255,.18),transparent 70%),radial-gradient(500px 300px at 55% 40%,rgba(255,79,216,.10),transparent 70%)}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Navigation */
+header{position:sticky;top:0;z-index:50;background:rgba(8,8,13,.72);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.brand svg{width:38px;height:28px}
+.links{display:flex;gap:22px;margin-left:auto;font-size:14.5px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 22px;border-radius:12px;font-weight:600;font-size:15px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn svg{width:18px;height:18px}
+.btn.main{background:#fff;color:#0b0b12}
+.btn.main:hover{transform:translateY(-1px);box-shadow:0 10px 30px -10px rgba(255,255,255,.35)}
+.btn.ghost{background:rgba(255,255,255,.06);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.ghost:hover{background:rgba(255,255,255,.1)}
+.btn.small{height:38px;padding:0 16px;font-size:14px;border-radius:10px}
+
+/* Hero */
+.hero{padding:88px 0 40px;text-align:center;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line2);font-size:13.5px;color:var(--mute);margin-bottom:26px}
+.badge b{background:var(--grad);color:#fff;font-size:11.5px;padding:3px 8px;border-radius:999px;letter-spacing:.02em}
+.hero h1{font-size:clamp(42px,6.4vw,76px);font-weight:700;max-width:14ch;margin:0 auto}
+.hero .lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:640px;margin:22px auto 34px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.meta{margin-top:16px;font-size:13px;color:var(--dim)}
+.shot{position:relative;margin:64px auto 0;max-width:1080px;border-radius:16px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--line2),0 50px 120px -40px rgba(0,0,0,.9),0 0 140px -40px rgba(157,77,255,.55)}
+.shot img{width:100%}
+
+/* Zahlen */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:var(--r);overflow:hidden;margin:72px 0 0;box-shadow:0 0 0 1px var(--line)}
+.stat{background:var(--bg2);padding:26px 22px}
+.stat b{display:block;font-size:30px;font-weight:700;letter-spacing:-.02em}
+.stat span{color:var(--mute);font-size:14px}
+
+/* Abschnitte */
+section{padding:110px 0 0}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:14px}
+.sec-head h2{font-size:clamp(32px,4vw,48px);max-width:18ch}
+.sec-head p{color:var(--mute);font-size:18px;max-width:620px;margin-top:16px}
+.split{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center;margin-top:70px}
+.split.rev{grid-template-columns:1.25fr 1fr}
+.split.rev .txt{order:2}
+.split h3{font-size:28px;margin-bottom:14px}
+.split p{color:var(--mute)}
+.frame{border-radius:14px;overflow:hidden;box-shadow:0 0 0 1px var(--line2),0 30px 80px -30px rgba(0,0,0,.85)}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;align-items:flex-start;color:var(--ink);font-size:15px}
+.ticks svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--green)}
+
+/* Feature-Raster */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:48px}
+.card{background:var(--card);border-radius:var(--r);padding:22px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--line2)}
+.card .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(157,77,255,.14);color:#c9a8ff;margin-bottom:14px}
+.card .ic svg{width:20px;height:20px}
+.card h3{font-size:17px;margin-bottom:6px;letter-spacing:-.01em}
+.card p{color:var(--mute);font-size:14.5px}
+
+/* Vergleich */
+.compare{margin-top:48px;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:15px 18px;text-align:center;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--bg2);font-weight:600;color:var(--mute);font-size:14px}
+thead th.nova{color:#fff;background:rgba(157,77,255,.16)}
+td.nova{background:rgba(157,77,255,.07)}
+tbody tr:last-child td{border-bottom:0}
+.y{color:var(--green);font-weight:700}.n{color:var(--dim)}
+
+/* Download */
+.dl{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dl-card{background:var(--card);border-radius:var(--r);padding:30px;box-shadow:inset 0 0 0 1px var(--line)}
+.dl-main{background:linear-gradient(160deg,rgba(157,77,255,.18),rgba(58,125,255,.08) 60%,transparent),var(--card);box-shadow:inset 0 0 0 1px rgba(157,77,255,.35)}
+.dl-main .row{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.dl-main img{width:64px;height:64px}
+.dl-main h3{font-size:24px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);font-weight:700}
+.steps b{display:block}
+.steps span{color:var(--mute);font-size:14.5px}
+.note{margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(255,194,31,.08);box-shadow:inset 0 0 0 1px rgba(255,194,31,.2);font-size:14px;color:#f1dfae}
+
+/* Changelog */
+.log{margin-top:40px;display:grid;gap:12px}
+.rel{background:var(--card);border-radius:var(--r);padding:22px 24px;box-shadow:inset 0 0 0 1px var(--line)}
+.rel-head{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.rel-head b{font-size:18px}
+.rel-head span{color:var(--dim);font-size:13px}
+.rel-body{color:var(--mute);font-size:14.5px}
+.rel-body ul{margin:6px 0;padding-left:20px}
+.rel-body li{margin:3px 0}
+.rel-body strong{color:var(--ink)}
+.rel-body h1,.rel-body h2,.rel-body h3{font-size:15px;color:var(--ink);margin:12px 0 4px}
+.rel.long .rel-body{max-height:230px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
+.rel.long.open .rel-body{max-height:none;-webkit-mask-image:none}
+.more{margin-top:10px;background:none;border:0;color:#c9a8ff;font:600 14px inherit;cursor:pointer;padding:0}
+.rel.open .more{display:none}
+
+/* FAQ */
+.faq{margin-top:40px;display:grid;gap:10px;max-width:820px}
+details{background:var(--card);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);padding:0 20px}
+summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mute);font-size:22px;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);padding:0 0 18px;font-size:15px}
+
+/* Schluss */
+.final{margin:120px 0 0;padding:80px 24px;text-align:center;border-radius:28px;position:relative;overflow:hidden;
+  background:radial-gradient(500px 260px at 50% 0%,rgba(157,77,255,.35),transparent 70%),var(--bg2);box-shadow:inset 0 0 0 1px var(--line)}
+.final h2{font-size:clamp(32px,4.5vw,54px);margin-bottom:16px}
+.final p{color:var(--mute);margin-bottom:30px}
+footer{padding:60px 0 50px;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+
+/* Einblenden beim Scrollen */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:880px){
+  .links{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .split,.split.rev{grid-template-columns:1fr;gap:28px}
+  .split.rev .txt{order:0}
+  .dl{grid-template-columns:1fr}
+  th,td{padding:12px 10px;font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="nW" x1="16" y1="44" x2="118" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff4fd8"/><stop offset=".55" stop-color="#9d4dff"/><stop offset="1" stop-color="#5a6cff"/></linearGradient>
+    <linearGradient id="nB" x1="24" y1="70" x2="120" y2="160" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8a5cff"/><stop offset=".5" stop-color="#3a7dff"/><stop offset="1" stop-color="#22e6ff"/></linearGradient>
+    <linearGradient id="nS" x1="0" y1="8" x2="0" y2="104" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff9a3d"/><stop offset=".3" stop-color="#ff3d8b"/><stop offset="1" stop-color="#9d4dff" stop-opacity=".2"/></linearGradient>
+    <g id="nH" stroke-linejoin="round">
+      <path d="M112 70L106 78L36 58L14 44Z" fill="url(#nW)"/><path d="M100 86L95 94L40 76L22 72L38 70Z" fill="url(#nW)"/>
+      <path d="M95 102L91 110L46 94L30 94L44 88Z" fill="url(#nB)"/><path d="M99 118L96 125L58 112L46 114L56 106Z" fill="url(#nB)"/>
+      <path d="M64 74L120 160" stroke="url(#nB)" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <path d="M82 84L120 142" stroke="url(#nW)" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M101 104L120 128" stroke="#ff4fd8" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    </g>
+    <symbol id="logo" viewBox="8 2 224 164"><use href="#nH"/><use href="#nH" transform="translate(240 0) scale(-1 1)"/><path d="M120 6L124.5 64L120 106L115.5 64Z" fill="url(#nS)"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11M7 10.5l5 5 5-5M4.5 20h15"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><svg><use href="#logo"/></svg>Nova</a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#privat">Privatsphäre</a>
+      <a href="#vergleich">Vergleich</a>
+      <a href="#neu">Was ist neu</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn main small dl-link" href="https://github.com/nozlx/nova-browser/releases/latest/download/Nova-Setup.zip"><svg><use href="#i-dl"/></svg>Download</a>
+  </div>
+</header>
+
+<main>
+<div class="glow"></div>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="badge"><b class="ver-badge">NEU</b><span class="ver-line">Version 1.5 · das größte Update bisher</span></div>
+    <h1>Der Browser, der <span class="grad-text">dir gehört.</span></h1>
+    <p class="lead">Nova versteckt deine IP mit einem Klick, blockt Tracker, Werbung und IP-Logger und sieht genau so aus, wie du willst. Kostenlos für Windows.</p>
+    <div class="cta">
+      <a class="btn main dl-link" href="https://github.com/nozlx/nova-browser/releases/latest/download/Nova-Setup.zip"><svg><use href="#i-dl"/></svg>Nova für Windows laden</a>
+      <a class="btn ghost" href="#features">Was Nova kann</a>
+    </div>
+    <p class="meta"><span class="dl-meta">Windows 10 &amp; 11 · 64-Bit · kostenlos, ohne Konto</span></p>
+    <div class="shot reveal"><img src="img/start.jpg" alt="Nova Startseite mit Uhr, Suche und Kacheln auf violettem Hintergrund" width="1400" height="880"></div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><b>1000+</b><span>IP-Logger geblockt</span></div>
+    <div class="stat"><b>1 Klick</b><span>bis deine IP versteckt ist</span></div>
+    <div class="stat"><b>20</b><span>Style-Packs</span></div>
+    <div class="stat"><b>0 €</b><span>für immer</span></div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Dein Style</div>
+      <h2>Alles in Nova kannst du umstylen.</h2>
+      <p>20 Style-Packs, 17 Hintergründe, 13 Uhren, eigene Farben, Glas-Effekt und Rundungen. Ein Klick und Nova sieht komplett anders aus.</p>
+    </div>
+    <div class="split reveal">
+      <div class="txt">
+        <h3>Easy Setup</h3>
+        <p>Alles live einstellen, ohne Neustart. Von „AMOLED Black“ bis „Vaporwave“.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-ok"/></svg>Style-Packs wie Galaxy, Cyberpunk, Sakura, Gold Luxe</li>
+          <li><svg><use href="#i-ok"/></svg>Uhren wie bei Android: Flip, Neon, Ringe, Wortuhr</li>
+          <li><svg><use href="#i-ok"/></svg>Seitenleiste mit WhatsApp, Discord, Spotify &amp; Co.</li>
+          <li><svg><use href="#i-ok"/></svg>Modus „Extrem optimiert“ für schwache PCs</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="img/styles.jpg" alt="Easy Setup mit Style-Packs" loading="lazy" width="1400" height="880"></div>
+    </div>
+    <div class="split rev reveal">
+      <div class="txt">
+        <h3>Vega, dein Assistent</h3>
+        <p>Vega sitzt in der Seitenleiste: fasst Seiten zusammen, liest vor, übersetzt, rechnet, erstellt sichere Passwörter und steuert den Browser auf Zuruf. Mit eigenem API-Schlüssel antwortet Claude auf fast alles.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-ok"/></svg>16 Avatare, 4 Persönlichkeiten</li>
+          <li><svg><use href="#i-ok"/></svg>„Lies die Seite vor“, „Lesemodus“, „Schließ alle Tabs“</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="img/vega.jpg" alt="Vega-Assistent in der Seitenleiste" loading="lazy" width="1400" height="880"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg></div><h3>Passwort-Manager</h3><p>Speichert Logins verschlüsselt und füllt sie automatisch aus, auch bei Google.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10.5l5 5 5-5M4.5 20h15"/></svg></div><h3>Umzug in 1 Minute</h3><p>Lesezeichen, Verlauf, Passwörter und Logins aus Brave, Chrome, Edge, Opera und Firefox.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 5v14"/></svg></div><h3>Split View</h3><p>Zwei Tabs nebeneinander, wie bei Vivaldi und Edge.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Peek</h3><p>Alt+Klick auf einen Link öffnet ihn als schwebendes Fenster, wie bei Arc.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h12M12 6l6 6-6 6"/></svg></div><h3>Maus-Gesten</h3><p>Rechte Maustaste halten und ziehen: zurück, vor, neu laden, Tab zu.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></div><h3>Task-Manager &amp; RAM-Limit</h3><p>Sieh, welcher Tab bremst, und setz ein Limit wie bei Opera GX.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 5.5v13l10-6.5z"/></svg></div><h3>Spotify &amp; Netflix</h3><p>Nova bringt den Kopierschutz-Baustein Widevine mit, damit Musik und Filme laufen.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></div><h3>Automatische Updates</h3><p>Neue Version da? Nova sagt Bescheid, ein Klick und fertig.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6.5a2.5 2.5 0 1 0-2.5 2.5H17.5A2.5 2.5 0 1 0 15 6.5v11a2.5 2.5 0 1 0 2.5-2.5H6.5A2.5 2.5 0 1 0 9 17.5z"/></svg></div><h3>Befehlspalette</h3><p>Strg+K: jeder Befehl, Tab und jedes Lesezeichen in einer Suche.</p></div>
+    </div>
+  </section>
+
+  <!-- PRIVATSPHÄRE -->
+  <section id="privat">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Privatsphäre</div>
+      <h2>Niemand sieht, wer du bist.</h2>
+      <p>Nova schützt dich ab dem ersten Start, ohne dass du etwas einstellen musst.</p>
+    </div>
+    <div class="split reveal">
+      <div class="txt">
+        <h3>Tor-Tabs mit einem Klick</h3>
+        <p>Strg+Alt+N, und deine echte IP-Adresse ist versteckt. Alles läuft über das Tor-Netzwerk, wie bei Brave. Ideal für Links, denen du nicht traust: Rechtsklick → „Link im Tor-Tab öffnen“.</p>
+        <ul class="ticks">
+          <li><svg><use href="#i-ok"/></svg>IP-Logger wie Grabify werden geblockt, bevor sie deine IP sehen (über 1000 Domains, täglich aktuell)</li>
+          <li><svg><use href="#i-ok"/></svg>Fingerprint-Schutz: Webseiten erkennen deinen PC nicht wieder</li>
+          <li><svg><use href="#i-ok"/></svg>Tracker, Werbung, Pop-ups und Zwangs-Downloads gestoppt</li>
+          <li><svg><use href="#i-ok"/></svg>Cookie-Banner werden automatisch abgelehnt</li>
+          <li><svg><use href="#i-ok"/></svg>Sicheres DNS: dein Internetanbieter liest nicht mit</li>
+          <li><svg><use href="#i-ok"/></svg>PIN-Sperre und „Spuren löschen“ mit einem Klick</li>
+        </ul>
+      </div>
+      <div class="frame"><img src="img/tor.jpg" alt="Nova Tor-Tab mit Hinweis, dass die IP-Adresse versteckt ist" loading="lazy" width="1400" height="880"></div>
+    </div>
+    <div class="split rev reveal">
+      <div class="txt">
+        <h3>Zwei Tabs, ein Blick</h3>
+        <p>Split View zeigt zwei Seiten nebeneinander. Strg+Umsch+X, fertig. Perfekt zum Vergleichen, Recherchieren oder für Video plus Chat.</p>
+      </div>
+      <div class="frame"><img src="img/split.jpg" alt="Split View mit zwei Webseiten nebeneinander" loading="lazy" width="1400" height="880"></div>
+    </div>
+  </section>
+
+  <!-- VERGLEICH -->
+  <section id="vergleich">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Vergleich</div>
+      <h2>Was Nova schon eingebaut hat.</h2>
+      <p>Ohne Erweiterungen, direkt nach der Installation.</p>
+    </div>
+    <div class="compare reveal">
+      <table>
+        <thead><tr><th>Feature</th><th class="nova">Nova</th><th>Chrome</th><th>Brave</th><th>Opera GX</th></tr></thead>
+        <tbody>
+          <tr><td>Werbe- &amp; Tracker-Blocker</td><td class="nova y">✓</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Tor-Tabs (IP verstecken)</td><td class="nova y">✓</td><td class="n">–</td><td class="y">✓</td><td class="n">–</td></tr>
+          <tr><td>Warnung vor IP-Loggern</td><td class="nova y">✓</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+          <tr><td>RAM-Limit</td><td class="nova y">✓</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr>
+          <tr><td>Style-Packs &amp; Live-Hintergründe</td><td class="nova y">✓</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr>
+          <tr><td>Cookie-Banner automatisch ablehnen</td><td class="nova y">✓</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+          <tr><td>Maus-Gesten</td><td class="nova y">✓</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Download</div>
+      <h2>In 2 Minuten startklar.</h2>
+    </div>
+    <div class="dl">
+      <div class="dl-card dl-main reveal">
+        <div class="row"><img src="img/icon.png" alt="Nova Logo" width="64" height="64"><div><h3>Nova für Windows</h3><p class="mute dl-meta2">Neueste Version · Windows 10 &amp; 11</p></div></div>
+        <a class="btn main dl-link" href="https://github.com/nozlx/nova-browser/releases/latest/download/Nova-Setup.zip" style="width:100%"><svg><use href="#i-dl"/></svg>Nova-Setup.zip herunterladen</a>
+        <p class="note">Windows zeigt vielleicht „Der Computer wurde durch Windows geschützt“, weil Nova neu ist. Dann auf <b>Weitere Informationen</b> und <b>Trotzdem ausführen</b> klicken.</p>
+      </div>
+      <div class="dl-card reveal">
+        <ol class="steps">
+          <li><div><b>ZIP herunterladen</b><span>Klick auf den Download-Knopf.</span></div></li>
+          <li><div><b>Entpacken</b><span>Rechtsklick auf Nova-Setup.zip → „Alle extrahieren …“</span></div></li>
+          <li><div><b>Installieren</b><span>Doppelklick auf „Nova installieren“. Nova lädt sein Grundgerüst und legt sich auf den Desktop.</span></div></li>
+          <li><div><b>Loslegen</b><span>Nova starten, Style-Pack aussuchen, fertig. Updates kommen ab jetzt automatisch.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAS IST NEU -->
+  <section id="neu">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Was ist neu</div>
+      <h2>Updates</h2>
+      <p>Direkt von GitHub, immer aktuell.</p>
+    </div>
+    <div class="log" id="log"><div class="rel mute">Lade Updates …</div></div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="sec-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2>Häufige Fragen</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Ist Nova wirklich kostenlos?</summary><p>Ja. Kein Abo, kein Konto, keine Werbung. Nur für den optionalen KI-Modus von Vega brauchst du einen eigenen API-Schlüssel von Anthropic.</p></details>
+      <details><summary>Wo landen meine Daten?</summary><p>Nur auf deinem PC. Passwörter werden mit Windows verschlüsselt gespeichert. Nova schickt dir keine Daten irgendwohin.</p></details>
+      <details><summary>Versteckt Nova meine IP-Adresse?</summary><p>In Tor-Tabs ja. In normalen Tabs kann das kein Browser, denn ohne IP-Adresse kommen keine Daten zu dir. Dafür blockt Nova bekannte IP-Logger wie Grabify, bevor sie deine IP überhaupt sehen.</p></details>
+      <details><summary>Läuft Spotify in Nova?</summary><p>Ja. Nach der Installation fragt Nova einmal „Spotify &amp; Netflix freischalten“ und lädt den Kopierschutz-Baustein Widevine nach. Bei Netflix und Disney+ kann es trotzdem haken, weil die eine extra Signatur verlangen.</p></details>
+      <details><summary>Ich kann mich nicht bei Google anmelden.</summary><p>Google blockt manche Browser. Nova zeigt dir dann sofort den Trick: einmal in Firefox anmelden, Firefox schließen, in Nova auf „Login übernehmen“ klicken.</p></details>
+      <details><summary>Warum warnt Windows beim Installieren?</summary><p>Weil Nova neu ist und Windows es noch nicht kennt (Nova hat kein teures Code-Zertifikat). Auf „Weitere Informationen“ und „Trotzdem ausführen“ klicken.</p></details>
+      <details><summary>Wie deinstalliere ich Nova?</summary><p>Startmenü → Nova → „Nova deinstallieren“.</p></details>
+    </div>
+  </section>
+
+  <div class="final reveal">
+    <h2>Bereit für <span class="grad-text">Nova</span>?</h2>
+    <p>Kostenlos. Privat. Und so bunt, wie du willst.</p>
+    <a class="btn main dl-link" href="https://github.com/nozlx/nova-browser/releases/latest/download/Nova-Setup.zip"><svg><use href="#i-dl"/></svg>Jetzt herunterladen</a>
+  </div>
+
+  <footer>
+    <span>Nova Browser · gemacht von Jonel Neumann · 2026</span>
+    <span><a href="https://github.com/nozlx/nova-browser" style="display:inline-flex;gap:6px;align-items:center"><svg style="width:16px;height:16px"><use href="#i-gh"/></svg>GitHub</a> · <a href="https://github.com/nozlx/nova-browser/releases">Alle Versionen</a></span>
+  </footer>
+</div>
+</main>
+
+<script>
+(() => {
+  // Beim Scrollen weich einblenden
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // Mini-Markdown für die Update-Notizen
+  const md = (src) => {
+    const out = []; let list = false;
+    esc(src || '').split(/\r?\n/).forEach((line) => {
+      line = line.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      const li = line.match(/^\s*[-*]\s+(.*)$/);
+      const h = line.match(/^#{1,4}\s+(.*)$/);
+      if (li) { if (!list) { out.push('<ul>'); list = true; } out.push('<li>' + li[1] + '</li>'); return; }
+      if (list) { out.push('</ul>'); list = false; }
+      if (h) out.push('<h3>' + h[1] + '</h3>'); else if (line.trim()) out.push('<p>' + line + '</p>');
+    });
+    if (list) out.push('</ul>');
+    return out.join('');
+  };
+
+  // Neueste Version und Updates live von GitHub
+  fetch('https://api.github.com/repos/nozlx/nova-browser/releases?per_page=6')
+    .then((r) => r.json())
+    .then((rels) => {
+      if (!Array.isArray(rels) || !rels.length) throw 0;
+      const latest = rels[0];
+      const v = String(latest.tag_name || '').replace(/^v/, '');
+      const setup = (latest.assets || []).find((a) => a.name === 'Nova-Setup.zip');
+      const mb = setup ? (setup.size / 1048576).toFixed(1).replace('.', ',') + ' MB' : '';
+      document.querySelector('.ver-line').textContent = 'Version ' + v + ' ist da';
+      document.querySelectorAll('.dl-meta').forEach((el) => { el.textContent = 'Version ' + v + (mb ? ' · ' + mb : '') + ' · Windows 10 & 11 · kostenlos'; });
+      document.querySelectorAll('.dl-meta2').forEach((el) => { el.textContent = 'Version ' + v + (mb ? ' · ' + mb : '') + ' · Windows 10 & 11'; });
+      document.getElementById('log').innerHTML = rels.map((r) => {
+        const d = new Date(r.published_at).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+        const long = (r.body || '').split('\n').length > 9;
+        return '<div class="rel reveal in' + (long ? ' long' : '') + '"><div class="rel-head"><b>' + esc(r.name || r.tag_name) + '</b><span>' + d + '</span></div><div class="rel-body">' + md(r.body) + '</div>' + (long ? '<button class="more">Alles anzeigen</button>' : '') + '</div>';
+      }).join('');
+      document.querySelectorAll('.more').forEach((b) => b.addEventListener('click', () => b.closest('.rel').classList.add('open')));
+    })
+    .catch(() => { document.getElementById('log').innerHTML = '<div class="rel mute">Alle Updates findest du auf <a href="https://github.com/nozlx/nova-browser/releases" style="text-decoration:underline">GitHub</a>.</div>'; });
+})();
+</script>
+</body>
+</html>
